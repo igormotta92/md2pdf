@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "md2pdf"
+dynamic = ["version", "dependencies"]
+description = "Conversor de Markdown para PDF estilizado"
+readme = "README.md"
+requires-python = ">=3.11"
+
+[project.scripts]
+md2pdf = "md_to_pdf:main"
+
+[tool.setuptools]
+py-modules = ["md_to_pdf"]
+
+[tool.setuptools.dynamic]
+version = {attr = "md_to_pdf.__version__"}
+dependencies = {file = ["requirements.txt"]}

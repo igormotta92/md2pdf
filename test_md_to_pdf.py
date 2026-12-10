@@ -1,11 +1,13 @@
 import tempfile
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
 from weasyprint import HTML
 
-from md2pdf import md_to_pdf
+import md_to_pdf
 
 
 ROOT = Path(__file__).resolve().parent
@@ -15,6 +17,17 @@ def boxes(root):
     yield root
     for child in getattr(root, "children", ()):
         yield from boxes(child)
+
+
+class CliTests(unittest.TestCase):
+    def test_version_without_input(self):
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "md_to_pdf.py"), "--version"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        self.assertEqual(result.stdout.strip().split()[-1], md_to_pdf.__version__)
 
 
 class TableLayoutTests(unittest.TestCase):
