@@ -35,6 +35,8 @@ Para instalar a partir de uma cópia local:
 ```bash
 cd /caminho/para/md2pdf
 pipx install .
+md2pdf --version
+md2pdf --help
 ```
 
 Se já existir um comando `md2pdf` instalado manualmente, verifique sua origem
@@ -178,7 +180,7 @@ Esses arquivos usam gradientes inspirados em paletas de marca e deixam a capa e 
 - `toc` (permite gerar sumário se você inserir `[TOC]` no Markdown)
 - `admonition` (blocos de aviso tipo `!!! note`)
 - `codehilite` (highlight de código via Pygments — detecta a linguagem
-  informada após ``` no bloco de código, ex: ` ```python `)
+  informada após `` no bloco de código, ex: ` ``python `)
 
 ## Personalizando o estilo
 
