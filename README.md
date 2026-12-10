@@ -12,16 +12,50 @@ customizar.
 ## Instalação
 
 Requer Python 3.11 ou superior e as dependências nativas do WeasyPrint.
-Para instalar o comando isoladamente com [pipx](https://pipx.pypa.io/):
+O [pipx](https://pipx.pypa.io/) instala o comando em um ambiente isolado.
+No macOS, instale o pipx com Homebrew:
+
+```bash
+brew install pipx
+pipx ensurepath
+```
+
+Reabra o terminal se necessário. Em outros sistemas, consulte a
+[instalação do pipx](https://pipx.pypa.io/stable/installation/).
+Depois, instale o conversor diretamente do GitHub:
 
 ```bash
 pipx install git+https://github.com/igormotta92/md2pdf.git
 md2pdf --version
+md2pdf --help
 ```
 
-Para instalar a partir de uma cópia local, execute `pipx install .` na pasta
-do projeto. Consulte [CONFIGURACAO.md](./CONFIGURACAO.md) para instalação,
-atualização e orientações sobre as dependências nativas do WeasyPrint.
+Para instalar a partir de uma cópia local:
+
+```bash
+cd /caminho/para/md2pdf
+pipx install .
+```
+
+Se já existir um comando `md2pdf` instalado manualmente, verifique sua origem
+com `which -a md2pdf` e resolva o conflito antes de instalar.
+
+### Dependências nativas
+
+O pipx instala os pacotes Python, mas não as bibliotecas do sistema exigidas
+pelo WeasyPrint, como o Pango. Consulte as
+[instruções de instalação do WeasyPrint](https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#installation)
+para seu sistema e, em caso de erro, a seção de resolução de problemas.
+
+### Atualizar ou remover
+
+```bash
+pipx upgrade md2pdf
+pipx uninstall md2pdf
+```
+
+Se instalou de uma cópia local, atualize a cópia e execute
+`pipx install --force .` dentro dela para reinstalar.
 
 ## Uso básico
 
@@ -166,3 +200,47 @@ regra (ex: trocar a cor de destaque, fonte, etc.).
   (evite depender de internet no momento da geração do PDF).
 - Markdown com HTML embutido é repassado como está (o parser `python-markdown`
   permite HTML inline).
+
+## Contribuindo
+
+Correções, melhorias e sugestões são bem-vindas. Para contribuir com código:
+
+1. Faça um fork do repositório no GitHub e clone sua cópia, substituindo
+   `SEU-USUARIO` pelo seu nome de usuário:
+
+   ```bash
+   git clone https://github.com/SEU-USUARIO/md2pdf.git
+   cd md2pdf
+   git switch main
+   git switch -c minha-contribuicao
+   ```
+
+2. Crie um ambiente virtual e instale o projeto para desenvolvimento:
+
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   python -m pip install -e .
+   ```
+
+   No Windows, ative o ambiente com `.venv\Scripts\activate` no Prompt de
+   Comando ou `.venv\Scripts\Activate.ps1` no PowerShell. Consulte
+   [Dependências nativas](#dependências-nativas) se o WeasyPrint precisar de
+   bibliotecas do sistema.
+
+3. Faça as alterações, adicione testes para o comportamento novo ou corrigido
+   e execute os testes na raiz do projeto:
+
+   ```bash
+   python -m unittest -v test_md_to_pdf
+   ```
+
+4. Revise e registre as alterações em um commit, envie sua branch para o fork
+   e abra um pull request para `main` no repositório original:
+
+   ```bash
+   git push -u origin minha-contribuicao
+   ```
+
+Descreva no pull request o que mudou e como a alteração foi testada. O
+mantenedor poderá solicitar ajustes antes de integrar a contribuição.

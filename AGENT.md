@@ -34,8 +34,8 @@ Mantenha compatibilidade com Python 3.11 ou superior.
 ## Alterações e validação
 
 - Faça mudanças pontuais, seguindo os padrões existentes e sem adicionar
-  dependências desnecessárias. Atualize `README.md` e `CONFIGURACAO.md` quando
-  o uso, a instalação ou os requisitos mudarem.
+  dependências desnecessárias. Atualize `README.md` quando o uso, a instalação
+  ou os requisitos mudarem.
 - Adicione testes focados para comportamentos novos ou corrigidos, usando
   `unittest` e arquivos temporários, conforme `test_md_to_pdf.py`.
 - Com as dependências instaladas, execute na raiz:
