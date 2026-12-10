@@ -1,0 +1,84 @@
+:root {
+  --pdf-bg: #fff8f1;
+  --pdf-paper: #ffffff;
+  --pdf-text: #2c1d13;
+  --pdf-heading: #3d2713;
+  --pdf-muted: #7a5c45;
+  --pdf-accent-1: #ffb100;
+  --pdf-accent-2: #ff7a00;
+  --pdf-accent-3: #ff3c00;
+  --pdf-border: #f7d8b5;
+  --pdf-blockquote-bg: #fff1e9;
+  --pdf-code-bg: #fff5ec;
+  --pdf-code-border: #f8d5af;
+  --pdf-table-header: #9a3a00;
+  --pdf-table-stripe: #fffaf4;
+}
+
+body {
+  /* background: var(--pdf-bg); */
+  color: var(--pdf-text);
+}
+
+/* @page {
+  background: var(--pdf-bg);
+} */
+
+.cover-page.no-cover-image {
+  background: linear-gradient(90deg,
+    #ffba00 0%,
+    #ff8a00 24%,
+    #ff5f22 52%,
+    #ff4b1e 74%,
+    #ff3b00 100%
+  );
+}
+
+.cover-page .cover-kicker,
+.cover-page .cover-subtitle,
+.cover-page .cover-meta {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--pdf-heading);
+}
+
+h1 {
+  border-bottom: 2.5pt solid var(--pdf-accent-2);
+}
+
+h2 {
+  border-left: 4pt solid var(--pdf-accent-1);
+}
+
+h3 {
+  color: var(--pdf-accent-2);
+}
+
+a {
+  color: var(--pdf-accent-2);
+}
+
+blockquote {
+  background: var(--pdf-blockquote-bg);
+  border-left-color: var(--pdf-accent-1);
+}
+
+pre {
+  background: var(--pdf-code-bg);
+  border-color: var(--pdf-code-border);
+}
+
+table th {
+  background: var(--pdf-table-header);
+  color: #fffdfb;
+}
+
+tbody tr:nth-child(even) {
+  background: var(--pdf-table-stripe);
+}
+
+hr {
+  border-top-color: var(--pdf-border);
+}
