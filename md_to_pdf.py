@@ -33,6 +33,8 @@ import markdown
 from markdown.extensions.toc import slugify
 from weasyprint import HTML, CSS
 
+__version__ = "0.1.0"
+
 
 # --------------------------------------------------------------------------- #
 # Temas de cores (podem ser trocados via --theme ou customizados no CSS extra)
@@ -529,6 +531,7 @@ def convert(
 
 def main():
     parser = argparse.ArgumentParser(description="Converte um arquivo Markdown em PDF estilizado.")
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     parser.add_argument("input", help="Caminho do arquivo .md de entrada")
     parser.add_argument("-o", "--output", help="Caminho do PDF de saída (default: mesmo nome do .md)")
     parser.add_argument("--theme", choices=["light", "dark"], default="light", help="Tema visual do PDF")

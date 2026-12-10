@@ -11,22 +11,30 @@ customizar.
 
 ## Instalação
 
+Requer Python 3.11 ou superior e as dependências nativas do WeasyPrint.
+Para instalar o comando isoladamente com [pipx](https://pipx.pypa.io/):
+
 ```bash
-pip install -r requirements.txt
+pipx install git+https://github.com/igormotta92/md2pdf.git
+md2pdf --version
 ```
 
-> No Linux, o WeasyPrint depende das bibliotecas do sistema Pango/Cairo
-> (`libpango-1.0-0`, `libpangocairo-1.0-0`, `libcairo2`, `libgdk-pixbuf2.0-0`).
-> No Windows/macOS normalmente já vêm resolvidas via GTK; se faltar algo, a
-> própria mensagem de erro do WeasyPrint indica a biblioteca ausente.
-> Em ambientes Debian/Ubuntu, se necessário:
-> `sudo apt-get install libpango-1.0-0 libpangocairo-1.0-0 libcairo2 libgdk-pixbuf2.0-0`
+Para instalar a partir de uma cópia local, execute `pipx install .` na pasta
+do projeto. Consulte [CONFIGURACAO.md](./CONFIGURACAO.md) para instalação,
+atualização e orientações sobre as dependências nativas do WeasyPrint.
 
 ## Uso básico
 
 ```bash
+md2pdf entrada.md
+md2pdf entrada.md --subtitle "Passagem de bastão"
+```
+
+Também é possível executar o script diretamente em um ambiente com as
+dependências instaladas:
+
+```bash
 python3 md_to_pdf.py entrada.md
-python3 md2pdf/md_to_pdf.py backlog/migracao-planmidia/produto-dados-planeja.md --subtitle "Passagem de bastão"
 ```
 
 Gera `entrada.pdf` na mesma pasta.
@@ -94,6 +102,8 @@ highlight, blockquote e uma imagem (`grafico.png`) com legenda.
 ## Temas customizados
 
 Há temas prontos no diretório `md2pdf/thema` para uso direto com `--css`.
+Esses arquivos são disponibilizados na cópia do repositório, não na instalação
+do comando pelo pipx.
 
 ### Tema azul
 
