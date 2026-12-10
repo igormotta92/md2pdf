@@ -22,12 +22,21 @@ pipx ensurepath
 
 Reabra o terminal se necessário. Em outros sistemas, consulte a
 [instalação do pipx](https://pipx.pypa.io/stable/installation/).
-Depois, instale o conversor diretamente do GitHub:
+Para instalar uma versão estável, prefira usar uma tag de versão em vez da
+branch padrão (`main` ou `master`). Assim, a instalação fica vinculada a uma
+versão específica. Substitua `v1.2.3` por uma tag publicada no repositório:
+
+```bash
+pipx install "git+https://github.com/igormotta92/md2pdf.git@v1.2.3"
+md2pdf --version
+md2pdf --help
+```
+
+Para instalar a versão mais recente da branch padrão (que pode incluir
+alterações ainda não publicadas), use:
 
 ```bash
 pipx install git+https://github.com/igormotta92/md2pdf.git
-md2pdf --version
-md2pdf --help
 ```
 
 Para instalar a partir de uma cópia local:
